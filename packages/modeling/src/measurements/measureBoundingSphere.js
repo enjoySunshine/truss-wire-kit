@@ -6,9 +6,52 @@ const vec3 = require('../maths/vec3')
 const geom2 = require('../geometries/geom2')
 const geom3 = require('../geometries/geom3')
 const path2 = require('../geometries/path2')
+const path3 = require('../geometries/path3')
 const poly3 = require('../geometries/poly3')
 
 const cacheOfBoundingSpheres = new WeakMap()
+
+/*
+ * Measure the bounding sphere of the given list of 3D points.
+ * @return {[[x, y, z], radius]} the bounding sphere for the points
+ */
+const measureBoundingSphereOfVertices = (vertices) => {
+  const centroid = vec3.create()
+  let radius = 0
+
+  if (vertices.length > 0) {
+    // calculate the centroid of the vertices
+    let numVertices = 0
+    vertices.forEach((vertex) => {
+      vec3.add(centroid, centroid, vertex)
+      numVertices++
+    })
+    vec3.scale(centroid, centroid, 1 / numVertices)
+
+    // find the farthest vertex from the centroid
+    vertices.forEach((vertex) => {
+      radius = Math.max(radius, vec3.squaredDistance(centroid, vertex))
+    })
+    radius = Math.sqrt(radius)
+  }
+
+  return [centroid, radius]
+}
+
+/*
+ * Measure the bounding sphere of the given (path3) geometry.
+ * @return {[[x, y, z], radius]} the bounding sphere for the geometry
+ */
+const measureBoundingSphereOfPath3 = (geometry) => {
+  let boundingSphere = cacheOfBoundingSpheres.get(geometry)
+  if (boundingSphere !== undefined) return boundingSphere
+
+  const vertice = path3.toVertices(geometry)
+  boundingSphere = measureBoundingSphereOfVertices(vertice)
+  cacheOfBoundingSpheres.set(geometry, boundingSphere)
+
+  return boundingSphere
+}
 
 /*
  * Measure the bounding sphere of the given (path2) geometry.
@@ -136,6 +179,7 @@ const measureBoundingSphere = (...geometries) => {
 
   const results = geometries.map((geometry) => {
     if (path2.isA(geometry)) return measureBoundingSphereOfPath2(geometry)
+    if (path3.isA(geometry)) return measureBoundingSphereOfPath3(geometry)
     if (geom2.isA(geometry)) return measureBoundingSphereOfGeom2(geometry)
     if (geom3.isA(geometry)) return measureBoundingSphereOfGeom3(geometry)
     return [[0, 0, 0], 0]

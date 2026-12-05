@@ -10,15 +10,7 @@ const convertLine = (options, objects) => {
     const indexes = shape.indexes
     const color = findNode(x3dTypes.COLOR, shape.objects)
     if (coordinate && indexes) {
-      const pointsSet = indexes.map((index) => {
-        let points = index.map((i) => coordinate.points[i])
-        const is3D = points.findIndex((p) => p[2] !== 0)
-        if (is3D >= 0) {
-          console.warn('WARNING: unsupported 3D indexed line set was ignored')
-          points = []
-        }
-        return points
-      })
+      const pointsSet = indexes.map((index) => index.map((i) => coordinate.points[i]))
       if (shape.colorPerVertex === true) {
         shape.colorIndex = indexes
       } else {
@@ -38,15 +30,10 @@ const convertLine = (options, objects) => {
     if (coordinate && counts) {
       let vi = 0
       const pointsSet = counts.map((count) => {
-        let points = []
+        const points = []
         for (let i = 0; i < count; i++) {
           points.push(coordinate.points[vi])
           vi++
-        }
-        const is3D = points.findIndex((p) => p[2] !== 0)
-        if (is3D >= 0) {
-          console.warn('WARNING: unsupported 3D line set was ignored')
-          points = []
         }
         return points
       })
@@ -78,11 +65,9 @@ const instantiateLine = (options, objects) => {
   if (components) {
     const { pointsSet, colors } = components
     geometry = pointsSet.map((points, i) => {
-      let line
+      let line = jscad.geometries.path3.fromVertices({}, points)
       if (colors) {
-        line = jscad.colors.colorize(colors[i], jscad.primitives.line(points))
-      } else {
-        line = jscad.primitives.line(points)
+        line = jscad.colors.colorize(colors[i], line)
       }
       return line
     })

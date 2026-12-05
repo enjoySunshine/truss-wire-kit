@@ -1,5 +1,5 @@
 const flatten = require('../utils/flatten')
-const { geom2, geom3, path2 } = require('../geometries')
+const { geom2, geom3, path2, path3 } = require('../geometries')
 
 const calculateEpsilonFromBounds = require('./calculateEpsilonFromBounds')
 const measureBoundingBox = require('./measureBoundingBox')
@@ -9,6 +9,12 @@ const measureBoundingBox = require('./measureBoundingBox')
  * @return {Number} the epsilon (precision) of the geometry
  */
 const measureEpsilonOfPath2 = (geometry) => calculateEpsilonFromBounds(measureBoundingBox(geometry), 2)
+
+/*
+ * Measure the epsilon of the given (path3) geometry.
+ * @return {Number} the epsilon (precision) of the geometry
+ */
+const measureEpsilonOfPath3 = (geometry) => calculateEpsilonFromBounds(measureBoundingBox(geometry), 3)
 
 /*
  * Measure the epsilon of the given (geom2) geometry.
@@ -38,6 +44,7 @@ const measureEpsilon = (...geometries) => {
 
   const results = geometries.map((geometry) => {
     if (path2.isA(geometry)) return measureEpsilonOfPath2(geometry)
+    if (path3.isA(geometry)) return measureEpsilonOfPath3(geometry)
     if (geom2.isA(geometry)) return measureEpsilonOfGeom2(geometry)
     if (geom3.isA(geometry)) return measureEpsilonOfGeom3(geometry)
     return 0

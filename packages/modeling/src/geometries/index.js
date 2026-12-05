@@ -5,17 +5,19 @@
  * @see {@link geom2} - 2D geometry consisting of sides
  * @see {@link geom3} - 3D geometry consisting of polygons
  * @see {@link path2} - 2D geometry consisting of ordered points
+ * @see {@link path3} - 3D geometry consisting of ordered vertices
  * @see {@link poly2} - 2D polygon consisting of ordered vertices
  * @see {@link poly3} - 3D polygon consisting of ordered vertices
  *
  * @module modeling/geometries
  * @example
- * const { geom2, geom3, path2, poly2, poly3 } = require('@jscad/modeling').geometries
+ * const { geom2, geom3, path2, path3, poly2, poly3 } = require('@jscad/modeling').geometries
  */
 module.exports = {
   geom2: require('./geom2'),
   geom3: require('./geom3'),
   path2: require('./path2'),
+  path3: require('./path3'),
   poly2: require('./poly2'),
   poly3: require('./poly3')
 }

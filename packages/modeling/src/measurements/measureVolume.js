@@ -3,6 +3,7 @@ const flatten = require('../utils/flatten')
 const geom2 = require('../geometries/geom2')
 const geom3 = require('../geometries/geom3')
 const path2 = require('../geometries/path2')
+const path3 = require('../geometries/path3')
 const poly3 = require('../geometries/poly3')
 
 const cache = new WeakMap()
@@ -11,10 +12,10 @@ const cache = new WeakMap()
  * Measure the volume of the given geometry.
  * NOTE: paths are infinitely narrow and do not have an volume
  *
- * @param {Path2} geometry - geometry to measure
+ * @param {Path2|Path3} geometry - geometry to measure
  * @returns {Number} volume of the geometry
  */
-const measureVolumeOfPath2 = () => 0
+const measureVolumeOfPath = () => 0
 
 /*
  * Measure the volume of the given geometry.
@@ -57,7 +58,8 @@ const measureVolume = (...geometries) => {
   if (geometries.length === 0) throw new Error('wrong number of arguments')
 
   const results = geometries.map((geometry) => {
-    if (path2.isA(geometry)) return measureVolumeOfPath2(geometry)
+    if (path2.isA(geometry)) return measureVolumeOfPath(geometry)
+    if (path3.isA(geometry)) return measureVolumeOfPath(geometry)
     if (geom2.isA(geometry)) return measureVolumeOfGeom2(geometry)
     if (geom3.isA(geometry)) return measureVolumeOfGeom3(geometry)
     return 0

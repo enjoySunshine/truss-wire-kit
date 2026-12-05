@@ -3,6 +3,7 @@ const flatten = require('../utils/flatten')
 const geom2 = require('../geometries/geom2')
 const geom3 = require('../geometries/geom3')
 const path2 = require('../geometries/path2')
+const path3 = require('../geometries/path3')
 const poly3 = require('../geometries/poly3')
 
 const cache = new WeakMap()
@@ -11,10 +12,10 @@ const cache = new WeakMap()
  * Measure the area of the given geometry.
  * NOTE: paths are infinitely narrow and do not have an area
  *
- * @param {path2} geometry - geometry to measure
+ * @param {path2|path3} geometry - geometry to measure
  * @returns {Number} area of the geometry
  */
-const measureAreaOfPath2 = () => 0
+const measureAreaOfPath = () => 0
 
 /*
  * Measure the area of the given geometry.
@@ -69,7 +70,8 @@ const measureArea = (...geometries) => {
   if (geometries.length === 0) throw new Error('wrong number of arguments')
 
   const results = geometries.map((geometry) => {
-    if (path2.isA(geometry)) return measureAreaOfPath2(geometry)
+    if (path2.isA(geometry)) return measureAreaOfPath(geometry)
+    if (path3.isA(geometry)) return measureAreaOfPath(geometry)
     if (geom2.isA(geometry)) return measureAreaOfGeom2(geometry)
     if (geom3.isA(geometry)) return measureAreaOfGeom3(geometry)
     return 0

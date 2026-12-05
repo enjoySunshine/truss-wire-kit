@@ -1,0 +1,15 @@
+export { default as clone } from './clone'
+export { default as close } from './close'
+export { default as concat } from './concat'
+export { default as create } from './create'
+export { default as equals } from './equals'
+export { default as fromVertices, FromVerticesOptions } from './fromVertices'
+export { default as isA } from './isA'
+export { default as reverse } from './reverse'
+export { default as toVertices } from './toVertices'
+export { default as toString } from './toString'
+export { default as transform } from './transform'
+export { default as validate } from './validate'
+
+export { default as Path3 } from './type'
+export as namespace path3

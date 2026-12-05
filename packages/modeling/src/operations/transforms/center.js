@@ -3,6 +3,7 @@ const flatten = require('../../utils/flatten')
 const geom2 = require('../../geometries/geom2')
 const geom3 = require('../../geometries/geom3')
 const path2 = require('../../geometries/path2')
+const path3 = require('../../geometries/path3')
 
 const measureBoundingBox = require('../../measurements/measureBoundingBox')
 
@@ -50,6 +51,7 @@ const center = (options, ...objects) => {
 
   const results = objects.map((object) => {
     if (path2.isA(object)) return centerGeometry(options, object)
+    if (path3.isA(object)) return centerGeometry(options, object)
     if (geom2.isA(object)) return centerGeometry(options, object)
     if (geom3.isA(object)) return centerGeometry(options, object)
     return object

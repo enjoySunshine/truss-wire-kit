@@ -6,6 +6,7 @@ const vec3 = require('../maths/vec3')
 const geom2 = require('../geometries/geom2')
 const geom3 = require('../geometries/geom3')
 const path2 = require('../geometries/path2')
+const path3 = require('../geometries/path3')
 const poly3 = require('../geometries/poly3')
 
 const cache = new WeakMap()
@@ -34,6 +35,39 @@ const measureBoundingBoxOfPath2 = (geometry) => {
   })
   minpoint = [minpoint[0], minpoint[1], 0]
   maxpoint = [maxpoint[0], maxpoint[1], 0]
+
+  boundingBox = [minpoint, maxpoint]
+
+  cache.set(geometry, boundingBox)
+
+  return boundingBox
+}
+
+/*
+ * Measure the min and max bounds of the given (path3) geometry.
+ * @return {Array[]} the min and max bounds for the geometry
+ */
+const measureBoundingBoxOfPath3 = (geometry) => {
+  let boundingBox = cache.get(geometry)
+  if (boundingBox) return boundingBox
+
+  const vertices = path3.toVertices(geometry)
+
+  let minpoint
+  if (vertices.length === 0) {
+    minpoint = vec3.create()
+  } else {
+    minpoint = vec3.clone(vertices[0])
+  }
+  let maxpoint = vec3.clone(minpoint)
+
+  vertices.forEach((vertex) => {
+    vec3.min(minpoint, minpoint, vertex)
+    vec3.max(maxpoint, maxpoint, vertex)
+  })
+
+  minpoint = [minpoint[0], minpoint[1], minpoint[2]]
+  maxpoint = [maxpoint[0], maxpoint[1], maxpoint[2]]
 
   boundingBox = [minpoint, maxpoint]
 
@@ -124,6 +158,7 @@ const measureBoundingBox = (...geometries) => {
 
   const results = geometries.map((geometry) => {
     if (path2.isA(geometry)) return measureBoundingBoxOfPath2(geometry)
+    if (path3.isA(geometry)) return measureBoundingBoxOfPath3(geometry)
     if (geom2.isA(geometry)) return measureBoundingBoxOfGeom2(geometry)
     if (geom3.isA(geometry)) return measureBoundingBoxOfGeom3(geometry)
     return [[0, 0, 0], [0, 0, 0]]

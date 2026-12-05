@@ -8,13 +8,14 @@ const translateLine = (options, objects) => {
     const { pointsSet, colors } = components
     let code = '  let lines = []\n'
     pointsSet.forEach((points, i) => {
+      const primitive = `geometries.path3.fromVertices({}, ${pointsToString(points)})`
       if (colors) {
         const lineColor = colors[i]
-        code += `  const line${i} = colorize([${lineColor}], primitives.line(${pointsToString(points)}))
+        code += `  const line${i} = colorize([${lineColor}], ${primitive})
   lines.push(line${i})
 `
       } else {
-        code += `  const line${i} = primitives.line(${pointsToString(points)})
+        code += `  const line${i} = ${primitive}
   lines.push(line${i})
 `
       }

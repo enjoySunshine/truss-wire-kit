@@ -2,11 +2,12 @@ import Geom2 from './geom2/type'
 import Geom3 from './geom3/type'
 import Poly3 from './poly3/type'
 import Path2 from './path2/type'
+import Path3 from './path3/type'
 import { RGB, RGBA } from '../colors'
 
 // NOTE (@ahdinosaur): Poly2 is not included as not well-supported.
 // see
-export type Geometry = Geom2 | Geom3 | Poly3 | Path2
+export type Geometry = Geom2 | Geom3 | Poly3 | Path2 | Path3
 
 export type Color = RGB | RGBA
 
@@ -19,3 +20,4 @@ export { default as Geom3 } from './geom3/type'
 export { default as Poly2 } from './poly2/type'
 export { default as Poly3 } from './poly3/type'
 export { default as Path2 } from './path2/type'
+export { default as Path3 } from './path3/type'

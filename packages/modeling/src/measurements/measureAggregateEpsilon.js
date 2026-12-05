@@ -1,7 +1,7 @@
 const flatten = require('../utils/flatten')
 const measureAggregateBoundingBox = require('./measureAggregateBoundingBox')
 const calculateEpsilonFromBounds = require('./calculateEpsilonFromBounds')
-const { geom2, geom3, path2 } = require('../geometries')
+const { geom2, geom3, path2, path3 } = require('../geometries')
 
 /**
  * Measure the aggregated Epsilon for the given geometries.
@@ -20,6 +20,7 @@ const measureAggregateEpsilon = (...geometries) => {
   let dimensions = 0
   dimensions = geometries.reduce((dimensions, geometry) => {
     if (path2.isA(geometry) || geom2.isA(geometry)) return Math.max(dimensions, 2)
+    if (path3.isA(geometry)) return Math.max(dimensions, 3)
     if (geom3.isA(geometry)) return Math.max(dimensions, 3)
     return 0
   }, dimensions)

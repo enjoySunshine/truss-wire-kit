@@ -5,6 +5,7 @@ const mat4 = require('../../maths/mat4')
 const geom2 = require('../../geometries/geom2')
 const geom3 = require('../../geometries/geom3')
 const path2 = require('../../geometries/path2')
+const path3 = require('../../geometries/path3')
 
 /**
  * Rotate the given objects using the given options.
@@ -34,6 +35,7 @@ const rotate = (angles, ...objects) => {
 
   const results = objects.map((object) => {
     if (path2.isA(object)) return path2.transform(matrix, object)
+    if (path3.isA(object)) return path3.transform(matrix, object)
     if (geom2.isA(object)) return geom2.transform(matrix, object)
     if (geom3.isA(object)) return geom3.transform(matrix, object)
     return object

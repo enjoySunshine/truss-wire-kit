@@ -3,6 +3,7 @@ const flatten = require('../utils/flatten')
 const geom2 = require('../geometries/geom2')
 const geom3 = require('../geometries/geom3')
 const path2 = require('../geometries/path2')
+const path3 = require('../geometries/path3')
 const poly3 = require('../geometries/poly3')
 
 const colorGeom2 = (color, object) => {
@@ -21,6 +22,12 @@ const colorPath2 = (color, object) => {
   const newpath2 = path2.clone(object)
   newpath2.color = color
   return newpath2
+}
+
+const colorPath3 = (color, object) => {
+  const newpath3 = path3.clone(object)
+  newpath3.color = color
+  return newpath3
 }
 
 const colorPoly3 = (color, object) => {
@@ -54,6 +61,7 @@ const colorize = (color, ...objects) => {
     if (geom2.isA(object)) return colorGeom2(color, object)
     if (geom3.isA(object)) return colorGeom3(color, object)
     if (path2.isA(object)) return colorPath2(color, object)
+    if (path3.isA(object)) return colorPath3(color, object)
     if (poly3.isA(object)) return colorPoly3(color, object)
 
     object.color = color
